@@ -1,0 +1,26 @@
+# BeachAC Configuration
+
+# HTTP API settings – the Discord bot connects to this
+api:
+  # Bind address. Use 127.0.0.1 for local-only (recommended).
+  # Use 0.0.0.0 only if the bot runs on a different machine and you have firewall rules.
+  host: "127.0.0.1"
+  port: 8765
+  # Shared secret. MUST match MC_API_TOKEN in the Discord bot .env
+  # Generate a strong random string (at least 32 characters).
+  token: "change-me-to-a-long-random-secret-at-least-32-chars"
+
+# Link codes expire after this many seconds
+link-code-expiry-seconds: 300
+
+# How often (in ticks, 20 ticks = 1 second) to check for expired mutes/bans
+expiration-check-interval-ticks: 1200  # 60 seconds
+
+# Messages
+messages:
+  prefix: "<gradient:#F23F62:#FF6B8A>[BeachAC]</gradient> "
+  muted: "<red>You are muted and cannot chat.</red>"
+  mute-expired: "<green>Your mute has expired.</green>"
+  ban-message: "<red>You are banned from this server.\nReason: %reason%\nExpires: %expires%</red>"
+  link-code: "<green>Your Discord link code is: <yellow><bold>%code%</bold></yellow>\nIt expires in %minutes% minutes. Use <aqua>/link %code%</aqua> in Discord.</green>"
+  already-linked-code: "<yellow>You already have an active code: <bold>%code%</bold>. It expires soon.</yellow>"
