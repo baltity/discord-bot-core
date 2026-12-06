@@ -1,0 +1,20 @@
+# Discord bot
+discord-bot/.env
+discord-bot/__pycache__/
+discord-bot/*.db
+discord-bot/venv/
+discord-bot/.venv/
+
+# Minecraft plugin
+minecraft-plugin/target/
+minecraft-plugin/.idea/
+minecraft-plugin/*.iml
+*.class
+*.jar
+!minecraft-plugin/target/*.jar
+
+# General
+.DS_Store
+*.log
+.env
+*.db
