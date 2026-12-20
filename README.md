@@ -1,42 +1,42 @@
-# BeachAC
+# BeachPvP Discord Bot Core
 
-Minecraft moderation system — Paper plugin + Discord bot (Python / discord.py).
+A Python / discord.py foundation for the BeachPvP Discord server. It includes a branded community panel, private support tickets, staff applications, partnership requests, and branded embeds.
 
-**Repository:** [Heyhello358/discord-bot-core](https://github.com/Heyhello358/discord-bot-core)
+## Setup
 
-## Build the plugin JAR (GitHub Actions)
-
-1. Ensure the full `minecraft-plugin/` source is on `main`.
-2. Go to **Actions** → **Build BeachAC Plugin** → **Run workflow** (or push a change under `minecraft-plugin/`).
-3. When the run finishes, open it → **Artifacts** → download **BeachAC-plugin**.
-
-Workflow: [`.github/workflows/build-plugin.yml`](.github/workflows/build-plugin.yml)
-
-On a GitHub **Release**, the JAR is also attached automatically.
-
-## Local build
-
-```bash
-cd minecraft-plugin
-mvn clean package
-# → target/BeachAC-1.0.0.jar
-```
-
-## Discord bot
+1. Create a bot in the Discord Developer Portal and invite it with the **bot** and **applications.commands** scopes.
+2. Give it permissions to manage channels, send messages, embed links, and use slash commands.
+3. Enable Discord Developer Mode to copy your server, role, category, and channel IDs.
+4. Copy `discord-bot/.env.example` to `discord-bot/.env` and fill in the values.
+5. Install Python 3.10+ and run:
 
 ```bash
 cd discord-bot
-python -m venv venv && source venv/bin/activate
+python -m venv .venv
+# Windows:
+.venv\\Scripts\\activate
+# macOS / Linux:
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # DISCORD_TOKEN, DISCORD_GUILD_STAFF, DISCORD_GUILD_NORMAL, MC_API_*
 python bot.py
 ```
 
-## Guilds
+## Commands and panels
 
-- `DISCORD_GUILD_STAFF` — moderation commands only work here
-- `DISCORD_GUILD_NORMAL` — public/community guild
+- `/setup` — server managers post the persistent community panel.
+- **Open a ticket** — creates a private ticket channel for the member and configured staff role.
+- **Apply for staff** — sends an application to `APPLICATIONS_CHANNEL_ID`.
+- **Partnership** — sends a partnership request to `PARTNERSHIPS_CHANNEL_ID`.
+- `/embed` — create an embed using BeachPvP gold or cyan.
+- `/close` — close a ticket as its creator or a member with Manage Channels.
+
+## Branding
+
+- Gold: `#FDD43D`
+- Cyan: `#1EC0EB`
+
+Set `EMBED_COLOR_PRIMARY` and `EMBED_COLOR_SECONDARY` in `.env` without the leading `#`.
 
 ## Security
 
-Only linked Minecraft accounts that are **currently OP** can run Discord moderation commands. Discord roles are never trusted for OP.
+Keep your real bot token in the private `.env` file or your host's secret environment variables. Never commit it to GitHub. The checked-in `.env.example` contains placeholders only.
