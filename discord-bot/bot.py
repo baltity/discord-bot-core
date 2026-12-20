@@ -80,8 +80,11 @@ async def open_ticket(interaction, kind="ticket"):
 
 async def close_ticket(interaction):
     ch = interaction.channel
+    if not isinstance(ch, discord.TextChannel):
+        await interaction.response.send_message("This is not a registered ticket.", ephemeral=True)
+        return
     rows = await query("SELECT owner_id FROM tickets WHERE channel_id=?", (ch.id,))
-    if not isinstance(ch, discord.TextChannel) or not rows:
+    if not rows:
         await interaction.response.send_message("This is not a registered ticket.", ephemeral=True)
         return
     owner = rows[0]["owner_id"]
@@ -222,8 +225,8 @@ async def close(interaction):
 @bot.tree.command(name="warn", description="Warn a member and save the warning.")
 @app_commands.checks.has_permissions(moderate_members=True)
 async def warn(interaction, member: discord.Member, reason: str):
-    if member.bot or member.id == interaction.user.id:
-        await interaction.response.send_message("You cannot warn that member.", ephemeral=True)
+    if member.bot or member.id == interaction.user.id or (member.top_role >= interaction.user.top_role and interaction.guild.owner_id != interaction.user.id):
+        await interaction.response.send_message("You cannot warn that member because of their role or account.", ephemeral=True)
         return
     await execute("INSERT INTO warnings(guild_id,user_id,moderator_id,reason) VALUES(?,?,?,?)", (interaction.guild_id, member.id, interaction.user.id, reason[:500]))
     await interaction.response.send_message(embed=embed("⚠️ Member warned", member.mention + "\nReason: " + reason))
