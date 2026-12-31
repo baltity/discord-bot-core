@@ -1,0 +1,17 @@
+{
+  "name": "beachpvp-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "main": "discord-bot/index.js",
+  "scripts": {
+    "start": "node discord-bot/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7"
+  }
+}
