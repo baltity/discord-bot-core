@@ -1,7 +1,15 @@
-# Discord bot
+# Node.js
+node_modules/
+.env
+.env.*
+!.env.example
 discord-bot/.env
+discord-bot/*.sqlite
+discord-bot/*.sqlite-shm
+discord-bot/*.sqlite-wal
+
+# Legacy Python files
 discord-bot/__pycache__/
-discord-bot/*.db
 discord-bot/venv/
 discord-bot/.venv/
 
@@ -16,5 +24,4 @@ minecraft-plugin/*.iml
 # General
 .DS_Store
 *.log
-.env
 *.db
