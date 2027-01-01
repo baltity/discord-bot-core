@@ -1,0 +1,15 @@
+{
+  "mod_logChannel": "1565349226156658885",
+  "mod_channel": "1565349226391666738",
+  "mod_alertChannel": "1565349226156658884",
+  "mod_modRole": "1565349224575537209",
+  "mod_join-gate_verifiedRoleId": "",
+  "mod_join-gate_unverifiedRoleId": "",
+  "mod_join-gate_verifyChannelId": "",
+  "mod_welcome_welcomeChannelId": "1565349225137578028",
+  "mod_invite-tracker_joinChannelId": "1565349225137578028",
+  "mod_invite-tracker_leaveChannelId": "",
+  "mod_tickets_categoryChannelId": "1565349226156658879",
+  "mod_suggestions_suggestionsChannelId": "1588467457369051216",
+  "mod_starboard_starboardChannelId": ""
+}
